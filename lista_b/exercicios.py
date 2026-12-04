@@ -12,15 +12,40 @@ o mesmo contrato da aula05.
 # ---------- Bloco 1: ordenacao ----------
 
 def passagem_bubble(lista):
-    """Uma unica passagem completa da esquerda para a direita, trocando
-    vizinhos fora de ordem. Devolve uma copia; nao altera a entrada."""
+    a = copiar(lista)
+    n = len(a)
+    for i in range(n - 1):
+        if a[i] > a[i + 1]:
+            a[i], a[i + 1] = a[i + 1], a[i]
+    return a
+
+
+def copiar(lista):
+    nova = []
+    for valor in lista:
+        nova.append(valor)
+    return nova
     pass
 
 
 def bubble_sort(lista):
-    """Bubble sort crescente, parando quando uma passagem nao faz troca.
-    Devolve (lista_ordenada, comparacoes, trocas): conte toda comparacao
-    entre vizinhos e somente as trocas que acontecerem."""
+    a = copiar(lista)
+    comparacoes = 0
+    trocas = 0
+    n = len(a)
+
+    for fim in range(n - 1, 0, -1):
+        trocou = False
+        for i in range(fim):
+            comparacoes = comparacoes + 1
+            if a[i] > a[i + 1]:
+                a[i], a[i + 1] = a[i + 1], a[i]
+                trocas = trocas + 1
+                trocou = True
+        if not trocou:
+            break
+
+    return a, comparacoes, trocas
     pass
 
 
@@ -79,8 +104,17 @@ def remove_repetidos_ordenada(lista):
 
 
 def soma_maxima_janela(lista, k):
-    """Maior soma de um trecho consecutivo de tamanho k (1 <= k <= n).
-    Atualize a janela sem somar tudo de novo."""
+    soma = 0
+    for i in range(k):
+        soma = soma + lista[i]
+
+    maior = soma
+    for fim in range(k, len(lista)):
+        soma = soma + lista[fim] - lista[fim - k]
+        if soma > maior:
+            maior = soma
+
+    return maior
     pass
 
 
@@ -104,5 +138,11 @@ def mais_frequente(lista):
 
 
 def primeiro_unico(lista):
-    """Primeiro valor que aparece uma unica vez, ou None. Use dicionario."""
+    frequencias = conta_frequencias(lista)
+
+    for valor in lista:
+        if frequencias[valor] == 1:
+            return valor
+
+    return None
     pass
