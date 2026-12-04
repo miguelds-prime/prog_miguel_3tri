@@ -148,13 +148,25 @@ def conta_janelas_acima(lista, k, limite):
 # ---------- Bloco 3: contagem por chave ----------
 
 def conta_frequencias(lista):
-    """Dicionario com a frequencia de cada valor."""
+    frequencias = {}
+    for valor in lista:
+        if valor in frequencias:
+            frequencias[valor] = frequencias[valor] + 1
+        else:
+            frequencias[valor] = 1
+    return frequencias
     pass
 
 
 def mais_frequente(lista):
-    """Valor mais frequente; em empate, o que apareceu primeiro.
-    Lista nao vazia."""
+    frequencias = conta_frequencias(lista)
+    melhor = lista[0]
+
+    for valor in lista:
+        if frequencias[valor] > frequencias[melhor]:
+            melhor = valor
+
+    return melhor
     pass
 
 
