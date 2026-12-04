@@ -12,24 +12,17 @@ o mesmo contrato da aula05.
 # ---------- Bloco 1: ordenacao ----------
 
 def passagem_bubble(lista):
-    a = copiar(lista)
+    a = lista.copy()
     n = len(a)
     for i in range(n - 1):
         if a[i] > a[i + 1]:
             a[i], a[i + 1] = a[i + 1], a[i]
     return a
-
-
-def copiar(lista):
-    nova = []
-    for valor in lista:
-        nova.append(valor)
-    return nova
     pass
 
 
 def bubble_sort(lista):
-    a = copiar(lista)
+    a = lista.copy()
     comparacoes = 0
     trocas = 0
     n = len(a)
@@ -50,9 +43,22 @@ def bubble_sort(lista):
 
 
 def selection_sort(lista):
-    """Selection sort crescente. Devolve (lista_ordenada, comparacoes,
-    trocas): conte cada comparacao entre candidatos e as trocas reais
-    (nao conte a troca de um valor consigo mesmo)."""
+    a = lista.copy()
+    comparacoes = 0
+    trocas = 0
+    n = len(a)
+
+    for inicio in range(n):
+        menor = inicio
+        for i in range(inicio + 1, n):
+            comparacoes = comparacoes + 1
+            if a[i] < a[menor]:
+                menor = i
+        if menor != inicio:
+            a[inicio], a[menor] = a[menor], a[inicio]
+            trocas = trocas + 1
+
+    return a, comparacoes, trocas
     pass
 
 
@@ -63,8 +69,23 @@ def insertion_sort(lista):
 
 
 def quicksort(lista):
-    """(Desafio) Quicksort recursivo, separando menores, iguais e maiores
-    que o pivo. Devolve uma copia."""
+    if len(lista) <= 1:
+        return lista.copy()
+
+    pivo = lista[len(lista) // 2]
+    menores = []
+    iguais = []
+    maiores = []
+
+    for valor in lista:
+        if valor < pivo:
+            menores.append(valor)
+        elif valor > pivo:
+            maiores.append(valor)
+        else:
+            iguais.append(valor)
+
+    return quicksort(menores) + iguais + quicksort(maiores)
     pass
 
 
