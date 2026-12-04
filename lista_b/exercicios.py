@@ -46,8 +46,16 @@ def quicksort(lista):
 # ---------- Bloco 2: dois indices e janela ----------
 
 def eh_palindromo(texto):
-    """True se a sequencia for igual de tras para frente. Maiusculas e
-    espacos contam."""
+    esquerda = 0
+    direita = len(texto) - 1
+
+    while esquerda < direita:
+        if texto[esquerda] != texto[direita]:
+            return False
+        esquerda = esquerda + 1
+        direita = direita - 1
+
+    return True
     pass
 
 
@@ -58,7 +66,15 @@ def par_que_soma(lista, alvo):
 
 
 def remove_repetidos_ordenada(lista):
-    """Lista JA ORDENADA. Copia com uma ocorrencia de cada valor."""
+    if len(lista) == 0:
+        return []
+
+    resultado = [lista[0]]
+    for i in range(1, len(lista)):
+        if lista[i] != resultado[-1]:
+            resultado.append(lista[i])
+
+    return resultado
     pass
 
 
