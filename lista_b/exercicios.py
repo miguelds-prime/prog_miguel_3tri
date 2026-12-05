@@ -161,8 +161,20 @@ def soma_maxima_janela(lista, k):
 
 
 def conta_janelas_acima(lista, k, limite):
-    """(Desafio) Quantas janelas consecutivas de tamanho k tem soma
-    ESTRITAMENTE maior que limite. Atualize a soma em tempo constante."""
+    soma = 0
+    for i in range(k):
+        soma = soma + lista[i]
+
+    quantidade = 0
+    if soma > limite:
+        quantidade = quantidade + 1
+
+    for fim in range(k, len(lista)):
+        soma = soma + lista[fim] - lista[fim - k]
+        if soma > limite:
+            quantidade = quantidade + 1
+
+    return quantidade
     pass
 
 
