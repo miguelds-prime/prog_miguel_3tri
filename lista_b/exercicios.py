@@ -63,8 +63,18 @@ def selection_sort(lista):
 
 
 def insertion_sort(lista):
-    """Insira cada proximo valor na posicao certa do trecho ja ordenado.
-    Devolve uma copia; nao altera a entrada."""
+    a = lista.copy()
+    n = len(a)
+
+    for i in range(1, n):
+        atual = a[i]
+        j = i - 1
+        while j >= 0 and a[j] > atual:
+            a[j + 1] = a[j]
+            j = j - 1
+        a[j + 1] = atual
+
+    return a
     pass
 
 
@@ -106,8 +116,19 @@ def eh_palindromo(texto):
 
 
 def par_que_soma(lista, alvo):
-    """Lista JA ORDENADA. Dois indices distintos cuja soma e alvo, ou
-    (-1, -1). Use dois indices, sem laco dentro de laco."""
+    esquerda = 0
+    direita = len(lista) - 1
+
+    while esquerda < direita:
+        soma = lista[esquerda] + lista[direita]
+        if soma == alvo:
+            return esquerda, direita
+        if soma < alvo:
+            esquerda = esquerda + 1
+        else:
+            direita = direita - 1
+
+    return -1, -1
     pass
 
 
